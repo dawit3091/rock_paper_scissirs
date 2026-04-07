@@ -34,12 +34,28 @@ const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection);
-function playgame(){
-    let play=playRound();
-    for (let i = 0; i <= 5; i++) {
-       console.log(play);
+function playGame() {
+    // Reset scores for a new game
+    humanScore = 0;
+    computerScore = 0;
+
+    // Loop 5 times
+    for (let i = 0; i < 5; i++) {
+        console.log(`--- Round ${i + 1} ---`);
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
         
+        playRound(humanSelection, computerSelection);
+        
+        console.log(`Score: Human ${humanScore} - Computer ${computerScore}`);
+    }
+
+    // Declare final winner
+    if (humanScore > computerScore) {
+        console.log("Congratulations! You won the game!");
+    } else if (humanScore < computerScore) {
+        console.log("Game over! The computer won.");
+    } else {
+        console.log("The game ended in a draw!");
     }
 }
-console.log("computer: "+ computerSelection)
-console.log("human: "+ humanSelection)
