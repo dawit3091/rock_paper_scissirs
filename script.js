@@ -9,6 +9,7 @@ function getComputerChoice() {
         return "scissors";
     }
 }
+
 function getHumanChoice() {
     let H_Choice=prompt("enter you game rock,paper or scissors:");
 return H_Choice;
@@ -33,3 +34,12 @@ const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection);
+function playgame(){
+    let play=playRound();
+    for (let i = 0; i <= 5; i++) {
+       console.log(play);
+        
+    }
+}
+console.log("computer: "+ computerSelection)
+console.log("human: "+ humanSelection)
